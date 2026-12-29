@@ -54,7 +54,7 @@ class MakeKernelCommand extends GeneratorCommand
 
         if (str_ends_with($name, '\\Kernel')) {
             $replace = [
-                'use WeStacks\TeleBot\Kernel;' => 'use WeStacks\TeleBot\Kernel as TeleBotKernel;',
+                'use ' . \WeStacks\TeleBot\Kernel::class . ';' => 'use ' . \WeStacks\TeleBot\Kernel::class . ' as TeleBotKernel;',
                 'extends Kernel' => 'extends TeleBotKernel',
             ];
         }
